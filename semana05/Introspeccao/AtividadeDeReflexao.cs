@@ -43,4 +43,41 @@ public class AtividadeReflexao : Atividade
         Console.WriteLine("Considere a seguinte situação:");
         Console.WriteLine("--------------------------------");
         Console.WriteLine(situacao);
-    
+        Console.WriteLine("--------------------------------");
+
+        Console.WriteLine("\nPressione ENTER quando estiver pronto.");
+        Console.ReadLine();
+
+        Console.WriteLine("\nReflita sobre as seguintes perguntas:");
+
+        List<string> perguntasDisponiveis =
+            new List<string>(_perguntas);
+
+        DateTime horarioFinal =
+            DateTime.Now.AddSeconds(_duracao);
+
+        while (DateTime.Now < horarioFinal)
+        {
+            if (perguntasDisponiveis.Count == 0)
+            {
+                perguntasDisponiveis =
+                    new List<string>(_perguntas);
+            }
+
+            int indice =
+                _aleatorio.Next(perguntasDisponiveis.Count);
+
+            string pergunta =
+                perguntasDisponiveis[indice];
+
+            perguntasDisponiveis.RemoveAt(indice);
+
+            Console.WriteLine();
+            Console.Write($"> {pergunta} ");
+
+            MostrarAnimacao(5);
+        }
+
+        ExibirMensagemFinal();
+    }
+}
