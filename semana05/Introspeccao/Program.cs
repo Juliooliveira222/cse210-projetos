@@ -1,48 +1,55 @@
+
+// Programa de Introspecção
+// Desenvolvido para ajudar o usuário a praticar
+// respiração, reflexão, gratidão e listagem de pensamentos positivos.
+
 using System;
 
 class Program
 {
     static void Main(string[] args)
     {
-        bool running = true;
+        bool executando = true;
 
-        while (running)
+        while (executando)
         {
             Console.Clear();
 
             Console.WriteLine("===== PROGRAMA DE INTROSPECÇÃO =====");
             Console.WriteLine();
+
             Console.WriteLine("1. Atividade de Respiração");
             Console.WriteLine("2. Atividade de Reflexão");
             Console.WriteLine("3. Atividade de Listagem");
             Console.WriteLine("4. Atividade de Gratidão");
             Console.WriteLine("5. Sair");
+
             Console.WriteLine();
 
             Console.Write("Escolha uma opção: ");
 
-            string? option = Console.ReadLine();
+            string? opcao = Console.ReadLine();
 
-            switch (option)
+            switch (opcao)
             {
                 case "1":
-                    new BreathingActivity().Run();
+                    new AtividadeRespiracao().Executar();
                     break;
 
                 case "2":
-                    new ReflectionActivity().Run();
+                    new AtividadeReflexao().Executar();
                     break;
 
                 case "3":
-                    new ListingActivity().Run();
+                    new AtividadeListagem().Executar();
                     break;
 
                 case "4":
-                    new GratitudeActivity().Run();
+                    new AtividadeGratidao().Executar();
                     break;
 
                 case "5":
-                    running = false;
+                    executando = false;
                     break;
 
                 default:
@@ -50,7 +57,7 @@ class Program
                     break;
             }
 
-            if (running)
+            if (executando)
             {
                 Console.WriteLine("\nPressione ENTER para continuar...");
                 Console.ReadLine();

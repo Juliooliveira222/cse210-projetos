@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 
-public class ListingActivity : Activity
+public class AtividadeListagem : Atividade
 {
-    private List<string> _prompts = new List<string>()
+    private List<string> _perguntas = new List<string>()
     {
         "Quem são as pessoas pelas quais você é grato?",
         "Quais são seus talentos?",
@@ -12,53 +12,52 @@ public class ListingActivity : Activity
         "Quais foram suas conquistas recentemente?"
     };
 
-    private Random _random = new Random();
+    private Random _aleatorio = new Random();
 
-    public ListingActivity()
+    public AtividadeListagem()
         : base(
             "Atividade de Listagem",
             "Liste o máximo de respostas possíveis para a pergunta apresentada.")
     {
     }
 
-    public void Run()
+    public void Executar()
     {
-        DisplayStartingMessage();
+        ExibirMensagemInicial();
 
-        string prompt =
-            _prompts[_random.Next(_prompts.Count)];
+        string pergunta =
+            _perguntas[_aleatorio.Next(_perguntas.Count)];
 
         Console.WriteLine();
-        Console.WriteLine(prompt);
+        Console.WriteLine(pergunta);
 
         Console.Write("Começando em: ");
 
-        ShowCountDown(5);
+        MostrarContagemRegressiva(5);
 
         Console.WriteLine();
 
         List<string> respostas =
             new List<string>();
 
-        DateTime endTime =
-            DateTime.Now.AddSeconds(_duration);
+        DateTime horarioFinal =
+            DateTime.Now.AddSeconds(_duracao);
 
-        while (DateTime.Now < endTime)
+        while (DateTime.Now < horarioFinal)
         {
             Console.Write("> ");
 
             string? resposta = Console.ReadLine();
 
             if (!string.IsNullOrWhiteSpace(resposta))
-                {
-                    respostas.Add(resposta);
-                }
-
+            {
+                respostas.Add(resposta);
+            }
         }
 
         Console.WriteLine();
         Console.WriteLine($"Você listou {respostas.Count} itens.");
 
-        DisplayEndingMessage();
+        ExibirMensagemFinal();
     }
 }

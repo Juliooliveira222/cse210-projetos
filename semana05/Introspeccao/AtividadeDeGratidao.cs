@@ -1,18 +1,18 @@
 using System;
 using System.Collections.Generic;
 
-public class GratitudeActivity : Activity
+public class AtividadeGratidao : Atividade
 {
-    public GratitudeActivity()
+    public AtividadeGratidao()
         : base(
             "Atividade de Gratidão",
             "Esta atividade ajudará você a reconhecer as coisas boas da sua vida.")
     {
     }
 
-    public void Run()
+    public void Executar()
     {
-        DisplayStartingMessage();
+        ExibirMensagemInicial();
 
         Console.WriteLine();
         Console.WriteLine("Escreva coisas pelas quais você é grato.");
@@ -20,15 +20,14 @@ public class GratitudeActivity : Activity
         Console.WriteLine();
         Console.Write("Começando em: ");
 
-        ShowCountDown(5);
+        MostrarContagemRegressiva(5);
 
-        List<string> gratidoes =
-            new List<string>();
+        List<string> gratidoes = new List<string>();
 
-        DateTime endTime =
-            DateTime.Now.AddSeconds(_duration);
+        DateTime horarioFinal =
+            DateTime.Now.AddSeconds(_duracao);
 
-        while (DateTime.Now < endTime)
+        while (DateTime.Now < horarioFinal)
         {
             Console.Write("> ");
 
@@ -41,8 +40,7 @@ public class GratitudeActivity : Activity
         }
 
         Console.WriteLine();
-        Console.WriteLine(
-            $"Você registrou {gratidoes.Count} motivos de gratidão!");
+        Console.WriteLine( $"Durante esta atividade, você identificou {gratidoes.Count} motivos de gratidão.");
 
         Console.WriteLine();
 
@@ -51,6 +49,6 @@ public class GratitudeActivity : Activity
             Console.WriteLine($"• {item}");
         }
 
-        DisplayEndingMessage();
+        ExibirMensagemFinal();
     }
 }
