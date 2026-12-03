@@ -17,6 +17,21 @@ public class MetaChecklist : Meta
         _quantidadeAtual = 0;
     }
 
+    // Construtor para carregamento
+    public MetaChecklist(
+        string nome,
+        string descricao,
+        int pontos,
+        int quantidadeNecessaria,
+        int bonus,
+        int quantidadeAtual)
+        : base(nome, descricao, pontos)
+    {
+        _quantidadeNecessaria = quantidadeNecessaria;
+        _bonus = bonus;
+        _quantidadeAtual = quantidadeAtual;
+    }
+
     public override int RegistrarEvento()
     {
         _quantidadeAtual++;

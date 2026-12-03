@@ -8,6 +8,17 @@ public class MetaSimples : Meta
         _concluida = false;
     }
 
+    // Construtor para carregamento
+    public MetaSimples(
+        string nome,
+        string descricao,
+        int pontos,
+        bool concluida)
+        : base(nome, descricao, pontos)
+    {
+        _concluida = concluida;
+    }
+
     public override int RegistrarEvento()
     {
         if (!_concluida)
@@ -19,7 +30,10 @@ public class MetaSimples : Meta
         return 0;
     }
 
-    public override bool EstaConcluida() => _concluida;
+    public override bool EstaConcluida()
+    {
+        return _concluida;
+    }
 
     public override string ObterDetalhes()
     {
