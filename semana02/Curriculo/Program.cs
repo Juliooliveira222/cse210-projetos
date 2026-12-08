@@ -16,10 +16,10 @@ class Program
         emprego2._anoInicio = 2020;
         emprego2._anoFim = 2024;
 
-        Emprego emprego2 = new Emprego();
-        emprego2._cargo = "Mecanico Montador de Aeronaves";
-        emprego2._empresa = "Embraer";
-        emprego2._anoInicio = 2024;
+        Emprego emprego3 = new Emprego();
+        emprego3._cargo = "Mecanico Montador de Aeronaves";
+        emprego3._empresa = "Embraer";
+        emprego3._anoInicio = 2024;
         
         Curriculo meuCurriculo = new Curriculo();
         meuCurriculo._nome = "Julio Oliveira";
